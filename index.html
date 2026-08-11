@@ -3,32 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AURA — The Next Horizon</title>
-
-  <!-- Google Fonts & Lucide Icons -->
+  <title>ShriVatsaDarbar — Premium Devotional Essentials for Laddu Gopal Ji</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Discover premium Laddu Gopal Ji poshak, royal mukut, divine jewellery, and handcrafted puja essentials at ShriVatsaDarbar. Devotional craftsmanship at its finest." />
+  <meta name="keywords" content="Laddu Gopal Poshak, Royal Mukut, Divine Jewellery, Kanha Ji Accessories, Shri Krishna Shringar, ShriVatsaDarbar" />
+  <meta property="og:title" content="ShriVatsaDarbar — Premium Devotional Boutique" />
+  <meta property="og:description" content="Handcrafted devotional essentials and exquisite shringar for Laddu Gopal Ji." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shrivatsadarbar.com" />
+  
+  <!-- Typography & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "ShriVatsaDarbar",
+    "url": "https://shrivatsadarbar.com",
+    "telephone": "+918826196544",
+    "email": "shrivatsadarbar@gmail.com",
+    "description": "Premium devotional boutique for Laddu Gopal Ji Poshak, Mukut, and Divine Shringar.",
+    "priceRange": "₹"
+  }
+  </script>
 
   <style>
     /* ==========================================================================
        1. CORE DESIGN SYSTEM & VARIABLES
        ========================================================================== */
     :root {
-      --bg-dark: #030712;
-      --bg-card: rgba(255, 255, 255, 0.03);
-      --bg-card-hover: rgba(255, 255, 255, 0.06);
-      --border-card: rgba(255, 255, 255, 0.08);
-      --border-card-hover: rgba(255, 255, 255, 0.2);
+      --bg-cream: #FDFBF7;
+      --bg-ivory: #FFFDF9;
+      --bg-card: #FFFFFF;
+      --bg-maroon-dark: #2A0910;
+      --bg-maroon-light: #4A121A;
       
-      --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
-      --text-main: #f9fafb;
-      --text-muted: #9ca3af;
-      --text-dim: #6b7280;
+      --gold-primary: #C5A059;
+      --gold-light: #E6C887;
+      --gold-dark: #9A7B3E;
+      --gold-gradient: linear-gradient(135deg, #C5A059 0%, #F3E5AB 50%, #9A7B3E 100%);
+      
+      --text-main: #1C1917;
+      --text-muted: #57534E;
+      --text-light: #A8A29E;
+      --text-maroon: #581C28;
 
-      --font-primary: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --border-subtle: rgba(197, 160, 89, 0.2);
+      --border-medium: rgba(197, 160, 89, 0.4);
+
+      --font-serif: 'Cinzel', serif;
+      --font-devanagari: 'Rozha One', serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+
+      --transition-smooth: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      --shadow-premium: 0 10px 30px -5px rgba(42, 9, 16, 0.05);
+      --shadow-hover: 0 20px 40px -10px rgba(42, 9, 16, 0.12);
     }
 
     * {
@@ -37,555 +72,1632 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: var(--bg-dark);
+      background-color: var(--bg-cream);
       color: var(--text-main);
-      font-family: var(--font-primary);
-      overflow-x: hidden;
+      font-family: var(--font-sans);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    /* ==========================================================================
-       2. BACKGROUND ANIMATIONS & CANVAS
-       ========================================================================== */
-    #bg-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
+    /* Typography Utilities */
+    h1, h2, h3, h4, .font-serif {
+      font-family: var(--font-serif);
+      letter-spacing: -0.01em;
     }
 
-    .glow-sphere {
-      position: absolute;
-      width: 600px;
-      height: 600px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(0,0,0,0) 70%);
-      top: -100px;
-      left: 50%;
-      transform: translateX(-50%);
-      filter: blur(80px);
-      z-index: 0;
-      pointer-events: none;
+    .font-devanagari {
+      font-family: var(--font-devanagari);
     }
 
-    /* ==========================================================================
-       3. NAVIGATION
-       ========================================================================== */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 100;
-      padding: 1.5rem 2rem;
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Buttons & CTAs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 4px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
       transition: var(--transition-smooth);
+      border: 1px solid transparent;
     }
 
-    header.scrolled {
-      background: rgba(3, 7, 18, 0.75);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-card);
-      padding: 1rem 2rem;
+    .btn-gold {
+      background: var(--gold-gradient);
+      color: var(--bg-maroon-dark);
+      box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(197, 160, 89, 0.45);
+    }
+
+    .btn-maroon {
+      background-color: var(--bg-maroon-dark);
+      color: var(--gold-light);
+      border: 1px solid var(--gold-primary);
+    }
+
+    .btn-maroon:hover {
+      background-color: var(--bg-maroon-light);
+      color: #FFF;
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #1EBE5D;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--gold-primary);
+      color: var(--text-maroon);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-maroon-dark);
+      color: var(--gold-light);
+    }
+
+    /* Section Decorative Separator */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem 0 3rem;
+    }
+
+    .divider-line {
+      height: 1px;
+      width: 80px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    }
+
+    .divider-diamond {
+      width: 8px;
+      height: 8px;
+      background-color: var(--gold-primary);
+      transform: rotate(45deg);
+    }
+
+    /* ==========================================================================
+       2. HEADER & NAVIGATION
+       ========================================================================== */
+    .top-bar {
+      background-color: var(--bg-maroon-dark);
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      padding: 0.5rem 0;
+      text-align: center;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(253, 251, 247, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: var(--transition-smooth);
     }
 
     .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
+      height: 80px;
     }
 
-    .logo {
-      font-size: 1.4rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-main);
+    .brand-logo {
       display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      flex-direction: column;
+      align-items: flex-start;
       text-decoration: none;
     }
 
-    .logo-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--accent-gradient);
-      border-radius: 50%;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: var(--transition-smooth);
-    }
-
-    .nav-links a:hover {
-      color: var(--text-main);
-    }
-
-    .btn-cta {
-      background: var(--accent-gradient);
-      color: #fff;
-      padding: 0.7rem 1.5rem;
-      border-radius: 99px;
-      text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 600;
-      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
-      transition: var(--transition-smooth);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 25px rgba(99, 102, 241, 0.5);
-    }
-
-    /* ==========================================================================
-       4. HERO SECTION
-       ========================================================================== */
-    .hero {
-      position: relative;
-      z-index: 1;
-      padding: 12rem 2rem 6rem;
-      max-width: 1200px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 1rem;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-card);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 2rem;
-      backdrop-filter: blur(10px);
-    }
-
-    .badge-dot {
-      width: 6px;
-      height: 6px;
-      background-color: #10b981;
-      border-radius: 50%;
-      box-shadow: 0 0 10px #10b981;
-    }
-
-    .hero-title {
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
+    .logo-main {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
       font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.5rem;
-    }
-
-    .gradient-text {
-      background: var(--accent-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-subtitle {
-      font-size: 1.125rem;
-      color: var(--text-muted);
-      max-width: 650px;
-      margin: 0 auto 3rem;
-      font-weight: 400;
-    }
-
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-main);
-      padding: 0.7rem 1.5rem;
-      border-radius: 99px;
-      text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 600;
-      border: 1px solid var(--border-card);
-      backdrop-filter: blur(10px);
-      transition: var(--transition-smooth);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: var(--border-card-hover);
-    }
-
-    /* ==========================================================================
-       5. METRICS / PROOF SECTION
-       ========================================================================== */
-    .metrics {
-      position: relative;
-      z-index: 1;
-      max-width: 1200px;
-      margin: 2rem auto 8rem;
-      padding: 0 2rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 2rem;
-    }
-
-    .metric-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-card);
-      padding: 2rem;
-      border-radius: 16px;
-      text-align: center;
-      backdrop-filter: blur(10px);
-      transition: var(--transition-smooth);
-    }
-
-    .metric-card:hover {
-      border-color: var(--border-card-hover);
-      background: var(--bg-card-hover);
-      transform: translateY(-4px);
-    }
-
-    .metric-number {
-      font-size: 2.5rem;
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-    }
-
-    .metric-label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
+      color: var(--text-maroon);
       letter-spacing: 0.05em;
     }
 
-    /* ==========================================================================
-       6. FEATURES GRID (3D GLASSMORPHISM CARDS)
-       ========================================================================== */
-    .features {
-      position: relative;
-      z-index: 1;
-      max-width: 1200px;
-      margin: 0 auto 8rem;
-      padding: 0 2rem;
+    .logo-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-top: -3px;
     }
 
-    .section-header {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
-
-    .section-title {
-      font-size: 2.25rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-
-    .section-subtitle {
-      color: var(--text-muted);
-      font-size: 1rem;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    .nav-menu {
+      display: flex;
       gap: 2rem;
+      list-style: none;
     }
 
-    .glass-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-card);
-      border-radius: 24px;
-      padding: 2.5rem;
-      backdrop-filter: blur(12px);
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
       transition: var(--transition-smooth);
       position: relative;
-      overflow: hidden;
     }
 
-    .glass-card::before {
+    .nav-link:hover, .nav-link.active {
+      color: var(--gold-dark);
+    }
+
+    .nav-link::after {
       content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 1px;
+      background-color: var(--gold-primary);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: var(--text-main);
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.4rem;
+      transition: var(--transition-smooth);
+    }
+
+    .icon-btn:hover {
+      color: var(--gold-dark);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      background-color: var(--bg-maroon-dark);
+      color: var(--gold-light);
+      font-size: 0.65rem;
+      font-weight: 700;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--gold-primary);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      background: linear-gradient(180deg, var(--bg-maroon-dark) 0%, #170408 100%);
+      color: #FFFFFF;
+      padding: 6rem 1.5rem;
+      overflow: hidden;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-overlay {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      bottom: 0;
+      background: radial-gradient(circle at 70% 50%, rgba(197, 160, 89, 0.15) 0%, transparent 60%);
+      pointer-events: none;
     }
 
-    .glass-card:hover {
-      border-color: var(--border-card-hover);
-      background: var(--bg-card-hover);
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-    }
-
-    .card-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-card);
-      display: flex;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
       align-items: center;
-      justify-content: center;
-      margin-bottom: 1.5rem;
-      color: #a855f7;
+      position: relative;
+      z-index: 2;
     }
 
-    .card-title {
-      font-size: 1.25rem;
+    .hero-content {
+      max-width: 580px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: var(--font-devanagari);
+      font-size: 1.5rem;
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      color: var(--bg-ivory);
+    }
+
+    .hero-title span {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       font-weight: 600;
-      margin-bottom: 0.75rem;
     }
 
-    .card-desc {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.6;
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 2.25rem;
+      font-weight: 300;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image-frame {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 4/5;
+      border-radius: 200px 200px 20px 20px;
+      border: 1px solid var(--gold-primary);
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(5px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    .hero-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 190px 190px 12px 12px;
     }
 
     /* ==========================================================================
-       7. FOOTER
+       4. COLLECTIONS GRID
        ========================================================================== */
-    footer {
-      position: relative;
-      z-index: 1;
-      border-top: 1px solid var(--border-card);
-      padding: 4rem 2rem;
-      background: rgba(3, 7, 18, 0.9);
+    .collections {
+      padding: 6rem 0;
+      background-color: var(--bg-cream);
     }
 
-    .footer-container {
-      max-width: 1200px;
+    .section-title-wrap {
+      text-align: center;
+      max-width: 650px;
       margin: 0 auto;
+    }
+
+    .section-subtitle-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 2.25rem;
+      color: var(--text-maroon);
+      font-weight: 600;
+    }
+
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.75rem;
+      margin-top: 2rem;
+    }
+
+    .collection-card {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-subtle);
+      transition: var(--transition-smooth);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .collection-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--gold-primary);
+    }
+
+    .collection-img-box {
+      aspect-ratio: 4/3;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .collection-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .collection-card:hover .collection-img-box img {
+      transform: scale(1.06);
+    }
+
+    .collection-content {
+      padding: 1.25rem;
+      text-align: center;
+      background: var(--bg-ivory);
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .collection-name {
+      font-size: 1.1rem;
+      color: var(--text-maroon);
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+    }
+
+    .collection-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .collection-link {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+    }
+
+    /* ==========================================================================
+       5. PRODUCT CATALOG & FILTERS
+       ========================================================================== */
+    .shop-section {
+      padding: 5rem 0;
+      background-color: var(--bg-ivory);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .shop-controls {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+
+    .filter-btn {
+      background: none;
+      border: 1px solid var(--border-subtle);
+      padding: 0.5rem 1.25rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition-smooth);
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background-color: var(--bg-maroon-dark);
+      color: var(--gold-light);
+      border-color: var(--bg-maroon-dark);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 2rem;
     }
 
-    .footer-text {
-      color: var(--text-dim);
-      font-size: 0.875rem;
+    .product-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      position: relative;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Responsive adjustments */
+    .product-card:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: var(--gold-primary);
+      transform: translateY(-4px);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--bg-maroon-dark);
+      color: var(--gold-light);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 3px;
+      z-index: 2;
+      border: 1px solid var(--gold-dark);
+    }
+
+    .product-img-wrap {
+      aspect-ratio: 1/1;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      background-color: #F8F5F0;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .product-info {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-category {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-dark);
+      margin-bottom: 0.25rem;
+      font-weight: 600;
+    }
+
+    .product-title {
+      font-size: 1.05rem;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+
+    .product-title:hover {
+      color: var(--text-maroon);
+    }
+
+    .product-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .price-current {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-maroon);
+    }
+
+    .price-original {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      text-decoration: line-through;
+    }
+
+    .size-selector-mini {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .size-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-right: 0.3rem;
+      font-weight: 600;
+    }
+
+    .size-chip {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      background: var(--bg-ivory);
+    }
+
+    .size-chip.selected, .size-chip:hover {
+      border-color: var(--bg-maroon-dark);
+      background-color: var(--bg-maroon-dark);
+      color: var(--gold-light);
+    }
+
+    .product-card-actions {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    /* ==========================================================================
+       6. CUSTOM ORDER BANNER
+       ========================================================================== */
+    .custom-order {
+      padding: 5rem 0;
+      background: linear-gradient(135deg, var(--bg-maroon-dark) 0%, #1A050A 100%);
+      color: #FFFFFF;
+      position: relative;
+    }
+
+    .custom-order-box {
+      border: 1px solid var(--border-medium);
+      border-radius: 12px;
+      padding: 3.5rem 2rem;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(10px);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .custom-order-title {
+      font-size: 2.25rem;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+
+    .custom-order-desc {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 650px;
+      margin: 0 auto 2rem;
+      font-weight: 300;
+    }
+
+    /* ==========================================================================
+       7. BRAND PROMISE / WHY US
+       ========================================================================== */
+    .why-us {
+      padding: 5rem 0;
+      background-color: var(--bg-cream);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+    }
+
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--bg-maroon-dark);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+      border: 1px solid var(--gold-primary);
+    }
+
+    .feature-title {
+      font-size: 1.1rem;
+      color: var(--text-maroon);
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       8. PRODUCT DETAIL MODAL
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 5, 8, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition-smooth);
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-card {
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--gold-primary);
+      border-radius: 12px;
+      max-width: 950px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      padding: 2.5rem;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .modal-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .modal-main-img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .modal-thumbs {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .modal-thumb {
+      width: 60px;
+      height: 60px;
+      border-radius: 4px;
+      object-fit: cover;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .modal-thumb.active {
+      border-color: var(--bg-maroon-dark);
+    }
+
+    .modal-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-title {
+      font-size: 1.75rem;
+      color: var(--text-maroon);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-maroon);
+      margin-bottom: 1rem;
+    }
+
+    .modal-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .variant-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .variant-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .size-grid-modal {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .size-btn-modal {
+      padding: 0.4rem 0.8rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      background: var(--bg-cream);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .size-btn-modal.active {
+      background: var(--bg-maroon-dark);
+      color: var(--gold-light);
+      border-color: var(--bg-maroon-dark);
+    }
+
+    /* ==========================================================================
+       9. CART SLIDE-OVER
+       ========================================================================== */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      background-color: var(--bg-ivory);
+      box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+      z-index: 2500;
+      transform: translateX(100%);
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--gold-primary);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      padding: 1.5rem;
+      background-color: var(--bg-maroon-dark);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-body {
+      padding: 1.5rem;
+      flex-grow: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cart-item-img {
+      width: 70px;
+      height: 70px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    .cart-item-details {
+      flex-grow: 1;
+    }
+
+    .cart-item-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .cart-item-variant {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .cart-item-price {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-maroon);
+      margin-top: 0.2rem;
+    }
+
+    .cart-footer {
+      padding: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-cream);
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-maroon);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 58px;
+      height: 58px;
+      background-color: #25D366;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      z-index: 1500;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+    }
+
+    /* ==========================================================================
+       10. FOOTER
+       ========================================================================== */
+    footer {
+      background-color: var(--bg-maroon-dark);
+      color: #FFFFFF;
+      padding: 5rem 0 2rem;
+      border-top: 1px solid var(--gold-primary);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-brand p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.875rem;
+      margin-top: 1rem;
+      max-width: 320px;
+    }
+
+    .footer-title {
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: var(--transition-smooth);
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-light);
+      padding-left: 4px;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .social-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-medium);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    .social-icon:hover {
+      background: var(--gold-gradient);
+      color: var(--bg-maroon-dark);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(197, 160, 89, 0.15);
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.8rem;
+    }
+
+    /* ==========================================================================
+       11. RESPONSIVE DESIGN
+       ========================================================================== */
+    @media (max-width: 992px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-content { max-width: 100%; }
+      .hero-ctas { justify-content: center; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .modal-card { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .hero-title { font-size: 2.5rem; }
-      .metrics { grid-template-columns: 1fr 1fr; }
+      .nav-menu { display: none; }
+      .mobile-menu-btn { display: flex; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .shop-controls { flex-direction: column; align-items: flex-start; }
+      .product-card-actions { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Animated Particle Canvas -->
-  <canvas id="bg-canvas"></canvas>
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <span>🙏 Jai Shree Krishna — Handcrafted Pure Shringar for Laddu Gopal Ji</span>
+  </div>
 
-  <!-- Ambient Glow -->
-  <div class="glow-sphere"></div>
-
-  <!-- Header / Navigation -->
-  <header id="header">
-    <div class="nav-container">
-      <a href="#" class="logo">
-        <span class="logo-dot"></span> AURA
+  <!-- Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="brand-logo">
+        <span class="logo-main">ShriVatsaDarbar</span>
+        <span class="logo-sub">Pure Devotional Boutique</span>
       </a>
-      <ul class="nav-links">
-        <li><a href="#features">Platform</a></li>
-        <li><a href="#metrics">Performance</a></li>
-        <li><a href="#enterprise">Enterprise</a></li>
+
+      <ul class="nav-menu">
+        <li><a href="#" class="nav-link active">Home</a></li>
+        <li><a href="#collections" class="nav-link">Collections</a></li>
+        <li><a href="#shop" class="nav-link">Shop</a></li>
+        <li><a href="#custom" class="nav-link">Custom Orders</a></li>
+        <li><a href="#about" class="nav-link">Brand Story</a></li>
       </ul>
-      <a href="#" class="btn-cta">Get Started <i data-lucide="arrow-right" style="width:16px;"></i></a>
+
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="toggleCart()" aria-label="Cart">
+          <i data-lucide="shopping-bag"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <a href="https://wa.me/918826196544" target="_blank" class="btn btn-gold" style="padding: 0.5rem 1rem; font-size: 0.75rem;">
+          <i data-lucide="message-circle" style="width:14px;"></i> Direct Order
+        </a>
+      </div>
     </div>
   </header>
 
   <!-- Hero Section -->
   <section class="hero">
-    <div class="badge">
-      <span class="badge-dot"></span> Next-Generation Digital Architecture
-    </div>
-    <h1 class="hero-title">
-      Engineering digital products for <span class="gradient-text">global industry leaders</span>
-    </h1>
-    <p class="hero-subtitle">
-      Deploy ultra-scalable, high-performance web systems designed with pixel-level precision and enterprise security standardizations.
-    </p>
-    <div class="hero-actions">
-      <a href="#" class="btn-cta">Deploy Platform <i data-lucide="sparkles" style="width:16px;"></i></a>
-      <a href="#" class="btn-secondary">Read Documentation</a>
-    </div>
-  </section>
-
-  <!-- Metrics Section -->
-  <section class="metrics" id="metrics">
-    <div class="metric-card">
-      <div class="metric-number gradient-text">99.99%</div>
-      <div class="metric-label">Uptime Reliability</div>
-    </div>
-    <div class="metric-card">
-      <div class="metric-number gradient-text">&lt; 20ms</div>
-      <div class="metric-label">Global Latency</div>
-    </div>
-    <div class="metric-card">
-      <div class="metric-number gradient-text">$10B+</div>
-      <div class="metric-label">Transactions Processed</div>
-    </div>
-    <div class="metric-card">
-      <div class="metric-number gradient-text">250k+</div>
-      <div class="metric-label">Active Deployments</div>
-    </div>
-  </section>
-
-  <!-- Features Grid -->
-  <section class="features" id="features">
-    <div class="section-header">
-      <h2 class="section-title">Built for Uncompromising Standard</h2>
-      <p class="section-subtitle">A high-velocity ecosystem constructed for modern digital scale.</p>
-    </div>
-
-    <div class="grid">
-      <!-- Feature 1 -->
-      <div class="glass-card">
-        <div class="card-icon"><i data-lucide="cpu"></i></div>
-        <h3 class="card-title">Distributed Edge Engine</h3>
-        <p class="card-desc">Execute serverless workloads within sub-milliseconds globally across 300+ edge caching zones.</p>
+    <div class="hero-overlay"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-tag">श्रृंगार में भक्ति की सुंदरता</span>
+        <h1 class="hero-title">Exquisite Royal Shringar for <span>Laddu Gopal Ji</span></h1>
+        <p class="hero-subtitle">Elevate your daily seva with handcrafted poshak, divine mukut, and traditional jewellery made with pure devotion and royal artistry.</p>
+        <div class="hero-ctas">
+          <a href="#shop" class="btn btn-gold"><i data-lucide="sparkles"></i> Explore Collection</a>
+          <a href="https://wa.me/918826196544?text=Namaste%20ShriVatsaDarbar%20%F0%9F%99%8F%20I%20would%20like%20to%20explore%20your%20latest%20catalog." class="btn btn-maroon" target="_blank">
+            <i data-lucide="message-circle"></i> Order on WhatsApp
+          </a>
+        </div>
       </div>
-
-      <!-- Feature 2 -->
-      <div class="glass-card">
-        <div class="card-icon"><i data-lucide="shield-check"></i></div>
-        <h3 class="card-title">Zero-Trust Security</h3>
-        <p class="card-desc">Military-grade end-to-end encryption protocols integrated with automated threat detection modules.</p>
-      </div>
-
-      <!-- Feature 3 -->
-      <div class="glass-card">
-        <div class="card-icon"><i data-lucide="zap"></i></div>
-        <h3 class="card-title">Quantum Velocity Engine</h3>
-        <p class="card-desc">Optimized asset compilation pipelines delivering automated zero-CLS rendering and peak Lighthouse scores.</p>
+      <div class="hero-image-wrapper">
+        <div class="hero-image-frame">
+          <img src="https://images.unsplash.com/photo-1609342122563-a43ac8917a3a?auto=format&fit=crop&w=800&q=80" alt="Laddu Gopal Ji Royal Shringar" />
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- Featured Collections -->
+  <section class="collections" id="collections">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle-tag">Curated Devotion</span>
+        <h2 class="section-title">Shop By Divine Collections</h2>
+        <div class="section-divider">
+          <div class="divider-line"></div>
+          <div class="divider-diamond"></div>
+          <div class="divider-line"></div>
+        </div>
+      </div>
+
+      <div class="collections-grid">
+        <div class="collection-card" onclick="filterShop('Poshak')">
+          <div class="collection-img-box">
+            <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=600&q=80" alt="Laddu Gopal Poshak" />
+          </div>
+          <div class="collection-content">
+            <div>
+              <h3 class="collection-name">Royal Poshak</h3>
+              <p class="collection-desc">Silk, velvet, and zardosi poshak in sizes 0 to 8</p>
+            </div>
+            <span class="collection-link">Explore <i data-lucide="arrow-right" style="width:14px;"></i></span>
+          </div>
+        </div>
+
+        <div class="collection-card" onclick="filterShop('Mukut')">
+          <div class="collection-img-box">
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" alt="Royal Mukut" />
+          </div>
+          <div class="collection-content">
+            <div>
+              <h3 class="collection-name">Divine Mukut</h3>
+              <p class="collection-desc">Handcrafted peacock, kundan & stone crowns</p>
+            </div>
+            <span class="collection-link">Explore <i data-lucide="arrow-right" style="width:14px;"></i></span>
+          </div>
+        </div>
+
+        <div class="collection-card" onclick="filterShop('Jewellery')">
+          <div class="collection-img-box">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" alt="Shringar Jewellery" />
+          </div>
+          <div class="collection-content">
+            <div>
+              <h3 class="collection-name">Fine Jewellery</h3>
+              <p class="collection-desc">Haar, bangles, earrings, and bansuri sets</p>
+            </div>
+            <span class="collection-link">Explore <i data-lucide="arrow-right" style="width:14px;"></i></span>
+          </div>
+        </div>
+
+        <div class="collection-card" onclick="filterShop('Seva')">
+          <div class="collection-img-box">
+            <img src="https://images.unsplash.com/photo-1545232979-fbf5963d13a2?auto=format&fit=crop&w=600&q=80" alt="Jhula & Singhasan" />
+          </div>
+          <div class="collection-content">
+            <div>
+              <h3 class="collection-name">Jhula & Accessories</h3>
+              <p class="collection-desc">Carved wooden & brass singhasan, jhulas</p>
+            </div>
+            <span class="collection-link">Explore <i data-lucide="arrow-right" style="width:14px;"></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog -->
+  <section class="shop-section" id="shop">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle-tag">Shringar Selection</span>
+        <h2 class="section-title">Featured Devotional Masterpieces</h2>
+        <div class="section-divider">
+          <div class="divider-line"></div>
+          <div class="divider-diamond"></div>
+          <div class="divider-line"></div>
+        </div>
+      </div>
+
+      <div class="shop-controls">
+        <div class="filter-tabs">
+          <button class="filter-btn active" onclick="filterProducts('all', this)">All Products</button>
+          <button class="filter-btn" onclick="filterProducts('Poshak', this)">Poshak</button>
+          <button class="filter-btn" onclick="filterProducts('Mukut', this)">Mukut</button>
+          <button class="filter-btn" onclick="filterProducts('Jewellery', this)">Jewellery</button>
+          <button class="filter-btn" onclick="filterProducts('Seva', this)">Jhula & Puja</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- JS rendered products -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Order Section -->
+  <section class="custom-order" id="custom">
+    <div class="container">
+      <div class="custom-order-box">
+        <h2 class="custom-order-title font-serif">Looking for Something Special for Your Kanha Ji?</h2>
+        <p class="custom-order-desc">We specialize in bespoke poshak designing, custom festival themes, and personalized shringar sets tailored precisely to your Laddu Gopal Ji’s size and preference.</p>
+        <a href="https://wa.me/918826196544?text=Namaste%20ShriVatsaDarbar%20%F0%9F%99%8F%20I%20would%20like%20to%20discuss%20a%20custom%20order%20for%20my%20Laddu%20Gopal%20Ji." target="_blank" class="btn btn-gold">
+          <i data-lucide="message-circle"></i> Discuss Custom Order on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why ShriVatsaDarbar -->
+  <section class="why-us">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="heart"></i></div>
+          <h3 class="feature-title">Handcrafted with Devotion</h3>
+          <p class="feature-desc">Every piece is thoughtfully designed and crafted with reverence for daily seva.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="award"></i></div>
+          <h3 class="feature-title">Premium Quality</h3>
+          <p class="feature-desc">Finest silks, zardosi embroidery, and durable alloys designed for perfection.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="package-check"></i></div>
+          <h3 class="feature-title">Pavitra & Safe Packing</h3>
+          <p class="feature-desc">Packed with pure care and sacred attention to ensure safe arrival at your home.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="truck"></i></div>
+          <h3 class="feature-title">Pan-India Delivery</h3>
+          <p class="feature-desc">Swift shipping across India with live updates via WhatsApp support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div class="modal-gallery">
+        <img src="" id="modalImg" class="modal-main-img" alt="Product" />
+      </div>
+      <div class="modal-details">
+        <h3 class="modal-title" id="modalTitle">Product Title</h3>
+        <div class="modal-price" id="modalPrice">₹0</div>
+        <p class="modal-desc" id="modalDesc">Detailed devotional product description.</p>
+        
+        <div class="variant-section">
+          <div class="variant-title">Select Laddu Gopal Ji Size:</div>
+          <div class="size-grid-modal" id="modalSizes">
+            <!-- Modal Sizes -->
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: auto;">
+          <button class="btn btn-whatsapp" style="flex: 1;" id="modalWaBtn">
+            <i data-lucide="message-circle"></i> Order on WhatsApp
+          </button>
+          <button class="btn btn-outline" onclick="addToCartFromModal()">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Slide-Over -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3 style="font-family: var(--font-serif); color: var(--gold-light);">Your Seva Basket</h3>
+      <button class="icon-btn" style="color: white;" onclick="toggleCart()">&times;</button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <!-- Dynamic Cart Items -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total:</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="btn btn-whatsapp" style="width: 100%;" onclick="sendCartWhatsApp()">
+        <i data-lucide="message-circle"></i> Send Order on WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/918826196544?text=Namaste%20ShriVatsaDarbar%20%F0%9F%99%8F%20I%20have%20a%20query%20regarding%20your%20products." target="_blank" class="whatsapp-float" aria-label="WhatsApp Support">
+    <i data-lucide="message-circle" style="width: 28px; height: 28px;"></i>
+  </a>
 
   <!-- Footer -->
   <footer>
-    <div class="footer-container">
-      <div class="logo">
-        <span class="logo-dot"></span> AURA
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-logo">
+            <span class="logo-main" style="color: var(--gold-light);">ShriVatsaDarbar</span>
+            <span class="logo-sub">Pure Devotional Boutique</span>
+          </div>
+          <p>Dedicated to bringing divine craftsmanship into your daily nitya seva and festival shringar for Laddu Gopal Ji.</p>
+          <div class="social-links">
+            <a href="https://instagram.com/shrivatsadarbar" target="_blank" class="social-icon"><i data-lucide="instagram"></i></a>
+            <a href="https://facebook.com/shrivatsadarbar" target="_blank" class="social-icon"><i data-lucide="facebook"></i></a>
+            <a href="https://youtube.com/@shrivatsadarbar" target="_blank" class="social-icon"><i data-lucide="youtube"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Collections</h4>
+          <ul class="footer-links">
+            <li><a href="#shop">Laddu Gopal Poshak</a></li>
+            <li><a href="#shop">Royal Mukut</a></li>
+            <li><a href="#shop">Divine Jewellery</a></li>
+            <li><a href="#shop">Bansuri & Flutes</a></li>
+            <li><a href="#shop">Jhula & Singhasan</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Help & Policy</h4>
+          <ul class="footer-links">
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="#">Returns & Refund</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Get in Touch</h4>
+          <div class="footer-contact-item">
+            <i data-lucide="phone" style="width: 16px; color: var(--gold-light);"></i>
+            <span>+91 8826196544</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="mail" style="width: 16px; color: var(--gold-light);"></i>
+            <span>shrivatsadarbar@gmail.com</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="globe" style="width: 16px; color: var(--gold-light);"></i>
+            <span>shrivatsadarbar.com</span>
+          </div>
+        </div>
       </div>
-      <div class="footer-text">
-        © 2026 AURA Inc. Engineered with precision. All rights reserved.
+
+      <div class="footer-bottom">
+        <p>© 2026 ShriVatsaDarbar. All rights reserved. Built with devotional craftsmanship.</p>
       </div>
     </div>
   </footer>
 
-  <!-- Scripts -->
+  <!-- Javascript Architecture -->
   <script>
     // Initialize Lucide Icons
     lucide.createIcons();
 
-    // Scroll Header Blur Effect
-    const header = document.getElementById('header');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 50) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
+    // Data Engine
+    const PRODUCTS = [
+      {
+        id: 'SD-POS-001',
+        sku: 'SD-POS-001',
+        name: 'Royal Zardosi Silk Poshak',
+        category: 'Poshak',
+        price: 899,
+        originalPrice: 1199,
+        badge: 'Best Seller',
+        image: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=600&q=80',
+        desc: 'Exquisite heavy embroidered silk poshak adorned with pure zari work and stone borders for festive shringar.'
+      },
+      {
+        id: 'SD-MUK-002',
+        sku: 'SD-MUK-002',
+        name: 'Mayur Pankh Kundan Mukut',
+        category: 'Mukut',
+        price: 499,
+        originalPrice: 699,
+        badge: 'Handcrafted',
+        image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80',
+        desc: 'Intricately designed peacock feather mukut crafted with authentic Kundan work and vibrant meenakari detailing.'
+      },
+      {
+        id: 'SD-JWL-003',
+        sku: 'SD-JWL-003',
+        name: 'Divine Pearl Haar & Kundan Set',
+        category: 'Jewellery',
+        price: 649,
+        originalPrice: 899,
+        badge: 'New',
+        image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80',
+        desc: 'Complete shringar necklace set incorporating real freshwater pearl strands with matching earrings and side brooch.'
+      },
+      {
+        id: 'SD-SEV-004',
+        sku: 'SD-SEV-004',
+        name: 'Carved Brass Royal Singhasan',
+        category: 'Seva',
+        price: 1899,
+        originalPrice: 2499,
+        badge: 'Premium',
+        image: 'https://images.unsplash.com/photo-1545232979-fbf5963d13a2?auto=format&fit=crop&w=600&q=80',
+        desc: 'Pure brass handcrafted throne for Laddu Gopal Ji with ornate peacock motifs and velvet cushion.'
       }
-    });
+    ];
 
-    // Particle Background Engine
-    const canvas = document.getElementById('bg-canvas');
-    const ctx = canvas.getContext('2d');
+    let cart = [];
+    let selectedModalProduct = null;
+    let selectedModalSize = '4';
 
-    let width, height;
-    let particles = [];
+    // Render Product Catalog
+    function renderProducts(items) {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = items.map(p => `
+        <div class="product-card">
+          ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+          <div class="product-img-wrap" onclick="openModal('${p.id}')">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          </div>
+          <div class="product-info">
+            <span class="product-category">${p.category}</span>
+            <h3 class="product-title" onclick="openModal('${p.id}')">${p.name}</h3>
+            <div class="product-price-row">
+              <span class="price-current">₹${p.price}</span>
+              <span class="price-original">₹${p.originalPrice}</span>
+            </div>
+            
+            <div class="size-selector-mini">
+              <span class="size-label">Size:</span>
+              ${['2','3','4','5'].map(s => `
+                <span class="size-chip ${s==='4'?'selected':''}" onclick="selectMiniSize(this)">${s}</span>
+              `).join('')}
+            </div>
 
-    function resize() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+            <div class="product-card-actions">
+              <button class="btn btn-outline" style="padding:0.5rem; font-size:0.75rem;" onclick="openModal('${p.id}')">Details</button>
+              <button class="btn btn-whatsapp" style="padding:0.5rem; font-size:0.75rem;" onclick="orderSingleWhatsApp('${p.id}')">
+                <i data-lucide="message-circle" style="width:12px;"></i> WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
     }
 
-    class Particle {
-      constructor() {
-        this.reset();
+    // Filter Logic
+    function filterProducts(cat, btn) {
+      if(btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
       }
-
-      reset() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.vx = (Math.random() - 0.5) * 0.3;
-        this.vy = (Math.random() - 0.5) * 0.3;
-        this.radius = Math.random() * 1.5 + 0.5;
-        this.alpha = Math.random() * 0.5 + 0.1;
-      }
-
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-
-        if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
-          this.reset();
-        }
-      }
-
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha})`;
-        ctx.fill();
-      }
+      if(cat === 'all') renderProducts(PRODUCTS);
+      else renderProducts(PRODUCTS.filter(p => p.category === cat));
     }
 
-    function initParticles() {
-      resize();
-      particles = [];
-      const particleCount = Math.floor((width * height) / 15000);
-      for (let i = 0; i < particleCount; i++) {
-        particles.push(new Particle());
+    function filterShop(cat) {
+      document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+      filterProducts(cat);
+    }
+
+    // Mini Size Chip Click
+    function selectMiniSize(chip) {
+      const parent = chip.parentElement;
+      parent.querySelectorAll('.size-chip').forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+    }
+
+    // WhatsApp Direct Order Generator (Single Product)
+    function orderSingleWhatsApp(productId) {
+      const p = PRODUCTS.find(prod => prod.id === productId);
+      const text = `Namaste ShriVatsaDarbar 🙏\n\nI would like to order:\n\n*Product:* ${p.name}\n*SKU:* ${p.sku}\n*Price:* ₹${p.price}\n*Link:* https://shrivatsadarbar.com/#product-${p.id}\n\nPlease confirm availability and payment options. Thank you.`;
+      window.open(`https://wa.me/918826196544?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    // Product Detail Modal
+    function openModal(id) {
+      selectedModalProduct = PRODUCTS.find(p => p.id === id);
+      document.getElementById('modalTitle').innerText = selectedModalProduct.name;
+      document.getElementById('modalPrice').innerText = `₹${selectedModalProduct.price}`;
+      document.getElementById('modalDesc').innerText = selectedModalProduct.desc;
+      document.getElementById('modalImg').src = selectedModalProduct.image;
+
+      const sizeGrid = document.getElementById('modalSizes');
+      sizeGrid.innerHTML = ['0','1','2','3','4','5','6','7','8'].map(s => `
+        <button class="size-btn-modal ${s==='4'?'active':''}" onclick="setModalSize('${s}', this)">Size ${s}</button>
+      `).join('');
+
+      document.getElementById('modalWaBtn').onclick = () => {
+        const text = `Namaste ShriVatsaDarbar 🙏\n\nI would like to order:\n\n*Product:* ${selectedModalProduct.name}\n*SKU:* ${selectedModalProduct.sku}\n*Size:* ${selectedModalSize}\n*Price:* ₹${selectedModalProduct.price}\n\nPlease share payment details. Thank you.`;
+        window.open(`https://wa.me/918826196544?text=${encodeURIComponent(text)}`, '_blank');
+      };
+
+      document.getElementById('productModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('productModal').classList.remove('active');
+    }
+
+    function setModalSize(size, btn) {
+      selectedModalSize = size;
+      document.querySelectorAll('.size-btn-modal').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // Cart Drawer Systems
+    function toggleCart() {
+      document.getElementById('cartDrawer').classList.toggle('open');
+    }
+
+    function addToCartFromModal() {
+      if(!selectedModalProduct) return;
+      cart.push({ ...selectedModalProduct, selectedSize: selectedModalSize });
+      updateCartUI();
+      closeModal();
+      toggleCart();
+    }
+
+    function updateCartUI() {
+      document.getElementById('cartBadge').innerText = cart.length;
+      const body = document.getElementById('cartBody');
+      
+      if(cart.length === 0) {
+        body.innerHTML = `<p style="text-align:center; color: var(--text-muted); margin-top:2rem;">Your basket is empty.</p>`;
+        document.getElementById('cartTotal').innerText = `₹0`;
+        return;
       }
+
+      let total = 0;
+      body.innerHTML = cart.map((item, index) => {
+        total += item.price;
+        return `
+          <div class="cart-item">
+            <img src="${item.image}" class="cart-item-img" alt="${item.name}">
+            <div class="cart-item-details">
+              <div class="cart-item-title">${item.name}</div>
+              <div class="cart-item-variant">Size: ${item.selectedSize}</div>
+              <div class="cart-item-price">₹${item.price}</div>
+            </div>
+            <button class="icon-btn" onclick="removeFromCart(${index})">&times;</button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cartTotal').innerText = `₹${total}`;
     }
 
-    function animate() {
-      ctx.clearRect(0, 0, width, height);
-      particles.forEach(p => {
-        p.update();
-        p.draw();
-      });
-      requestAnimationFrame(animate);
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
     }
 
-    window.addEventListener('resize', initParticles);
-    initParticles();
-    animate();
+    // Consolidated Cart Order via WhatsApp
+    function sendCartWhatsApp() {
+      if(cart.length === 0) return;
+      let orderList = cart.map((item, i) => `${i+1}. ${item.name} (Size: ${item.selectedSize}) - ₹${item.price}`).join('\n');
+      let total = cart.reduce((sum, item) => sum + item.price, 0);
+
+      const text = `Namaste ShriVatsaDarbar 🙏\n\nI would like to place an order for the following items:\n\n${orderList}\n\n*Total Order Value:* ₹${total}\n\nPlease confirm availability and payment instructions. Thank you!`;
+      window.open(`https://wa.me/918826196544?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    // Initial Execution
+    renderProducts(PRODUCTS);
   </script>
 </body>
 </html>
