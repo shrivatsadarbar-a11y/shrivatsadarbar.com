@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ShriVatsaDarbar — Premium Devotional Boutique</title>
   
-  <meta name="description" content="Handcrafted Laddu Gopal Ji Poshak, Royal Mukut, Jhulas, Liberty Geela Dhup, and Divine Shringar Essentials at ShriVatsaDarbar." />
+  <meta name="description" content="Handcrafted Laddu Gopal Ji Poshak, Mata Rani Dresses, Bajrangbali Langot, Flutes, and Vrindavan Fragrances at ShriVatsaDarbar." />
   
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
 
   <style>
     /* ==========================================================================
-       1. BRAND SYSTEM & PALETTE
+       1. BRAND DESIGN SYSTEM & PALETTE
        ========================================================================== */
     :root {
       --bg-dark: #080406;
@@ -142,15 +142,15 @@
     }
 
     /* ==========================================================================
-       2. HEADER & NAVIGATION
+       2. ANNOUNCEMENT BAR & HEADER
        ========================================================================== */
     .top-bar {
       background: linear-gradient(90deg, #120308, #250B13, #120308);
       color: var(--gold-light);
       font-size: 0.75rem;
-      padding: 0.5rem 0;
+      padding: 0.55rem 1rem;
       text-align: center;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       border-bottom: 1px solid var(--border-gold);
     }
@@ -435,8 +435,80 @@
     }
 
     /* ==========================================================================
-       5. CART DRAWER & FLOATING CTA
+       5. POLICY MODALS & DRAWERS
        ========================================================================== */
+    .policy-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 3000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition-smooth);
+      padding: 1.5rem;
+    }
+
+    .policy-modal.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .policy-content {
+      background: #12060A;
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      max-width: 800px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 2.5rem;
+      position: relative;
+    }
+
+    .policy-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      color: var(--gold-light);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .policy-content h2 {
+      color: var(--gold-light);
+      margin-bottom: 1.25rem;
+    }
+
+    .policy-content h3 {
+      color: var(--gold-primary);
+      margin: 1.5rem 0 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .policy-content p, .policy-content li {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .policy-notice-box {
+      background: rgba(212, 175, 55, 0.1);
+      border-left: 3px solid var(--gold-primary);
+      padding: 1rem;
+      border-radius: 4px;
+      margin: 1rem 0;
+    }
+
+    /* Cart Drawer */
     .cart-drawer {
       position: fixed;
       top: 0;
@@ -512,6 +584,26 @@
       margin-bottom: 3rem;
     }
 
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: var(--transition-smooth);
+      cursor: pointer;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-light);
+    }
+
     @media (max-width: 992px) {
       .hero-grid { grid-template-columns: 1fr; text-align: center; }
       .hero-ctas { justify-content: center; }
@@ -522,9 +614,9 @@
 </head>
 <body>
 
-  <!-- Top Announcement Bar -->
+  <!-- Announcement Bar -->
   <div class="top-bar">
-    <span>🙏 Jai Shree Krishna — Divine Poshak, Eternal Bhakti</span>
+    <span>✨ FREE Pan-India Shipping on orders above ₹999! | Shipping ₹99 on orders below ₹999 🙏</span>
   </div>
 
   <!-- Header -->
@@ -541,8 +633,8 @@
       <ul class="nav-menu">
         <li><a href="#" class="nav-link active">Home</a></li>
         <li><a href="#shop" class="nav-link">Catalog</a></li>
-        <li><a href="#about" class="nav-link">About Us</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a onclick="openPolicy('about')" class="nav-link">About Us</a></li>
+        <li><a onclick="openPolicy('faq')" class="nav-link">FAQ</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -590,7 +682,7 @@
         </div>
       </div>
 
-      <!-- Category Filter Tabs -->
+      <!-- Filter Tabs -->
       <div class="filter-tabs">
         <button class="filter-btn active" onclick="filterCat('all', this)">All Products</button>
         <button class="filter-btn" onclick="filterCat('Poshak', this)">Poshak Sets</button>
@@ -601,7 +693,7 @@
       </div>
 
       <div class="products-grid" id="productsGrid">
-        <!-- Products populated via JavaScript -->
+        <!-- Rendered dynamically -->
       </div>
     </div>
   </section>
@@ -627,6 +719,16 @@
     </div>
   </div>
 
+  <!-- Policy Modals System -->
+  <div class="policy-modal" id="policyModal">
+    <div class="policy-content">
+      <button class="policy-close" onclick="closePolicy()">&times;</button>
+      <div id="policyModalBody">
+        <!-- Modal body rendered via JS -->
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer>
     <div class="container">
@@ -636,19 +738,27 @@
           <p style="font-size: 0.85rem;">Handcrafted devotional products for Hindu deities and daily puja essentials.</p>
         </div>
         <div>
-          <h4 class="gold-text" style="margin-bottom: 1rem;">Contact Us</h4>
-          <p style="font-size: 0.85rem;">Phone / WhatsApp: 8826196544</p>
-          <p style="font-size: 0.85rem;">Email: shrivatsadarbar@gmail.com</p>
+          <h4 class="gold-text" style="margin-bottom: 1rem;">Customer Care</h4>
+          <ul class="footer-links">
+            <li><a onclick="openPolicy('about')">About Us</a></li>
+            <li><a onclick="openPolicy('faq')">FAQ</a></li>
+            <li><a onclick="openPolicy('shipping')">Shipping Policy</a></li>
+            <li><a onclick="openPolicy('returns')">Return & Refund Policy</a></li>
+            <li><a onclick="openPolicy('cancellation')">Cancellation Policy</a></li>
+            <li><a onclick="openPolicy('terms')">Terms & Conditions</a></li>
+          </ul>
         </div>
         <div>
-          <h4 class="gold-text" style="margin-bottom: 1rem;">Social Media</h4>
+          <h4 class="gold-text" style="margin-bottom: 1rem;">Socials</h4>
           <p style="font-size: 0.85rem;">Instagram: @shrivatsadarbar</p>
           <p style="font-size: 0.85rem;">Facebook: @shrivatsadarbar</p>
           <p style="font-size: 0.85rem;">YouTube: @shrivatsadarbar</p>
         </div>
         <div>
-          <h4 class="gold-text" style="margin-bottom: 1rem;">Website</h4>
-          <p style="font-size: 0.85rem;">shrivatsadarbar.com</p>
+          <h4 class="gold-text" style="margin-bottom: 1rem;">Contact Us</h4>
+          <p style="font-size: 0.85rem;">Phone / WhatsApp: 8826196544</p>
+          <p style="font-size: 0.85rem;">Email: shrivatsadarbar@gmail.com</p>
+          <p style="font-size: 0.85rem;">Website: shrivatsadarbar.com</p>
         </div>
       </div>
     </div>
@@ -657,108 +767,18 @@
   <script>
     lucide.createIcons();
 
-    // Expanded Catalog Data containing all studio banner images
+    // Catalog Data
     const PRODUCTS = [
-      {
-        id: 'SD-POS-GRN-MUK',
-        name: 'Royal Emerald Green Poshak with Mukut',
-        category: 'Poshak',
-        price: 799,
-        originalPrice: 1199,
-        sku: 'SD-POS-GRN-01',
-        image: '137876.png',
-        sizes: ['Size 1', 'Size 2', 'Size 3', 'Size 4', 'Size 5']
-      },
-      {
-        id: 'SD-POS-LAV-MUK',
-        name: 'Royal Lavender Poshak with Mukut',
-        category: 'Poshak',
-        price: 799,
-        originalPrice: 1199,
-        sku: 'SD-POS-LAV-01',
-        image: '137875.png',
-        sizes: ['Size 1', 'Size 2', 'Size 3', 'Size 4', 'Size 5']
-      },
-      {
-        id: 'SD-POS-COT',
-        name: 'Soft Daily Cotton Poshak Set',
-        category: 'Cotton Poshak',
-        price: 499,
-        originalPrice: 799,
-        sku: 'SD-COT-001',
-        image: '137921.png',
-        sizes: ['Size 1 (0-1 No.)', 'Size 3 (2-3 No.)', 'Size 5 (4-5 No.)', 'Size 7 (6-7 No.)']
-      },
-      {
-        id: 'SD-DHP-LIB',
-        name: 'Liberty Premium Geela Dhup (5 Fragrances)',
-        category: 'Dhup',
-        price: 150,
-        originalPrice: 200,
-        sku: 'SD-DHP-001',
-        image: '138001.png',
-        sizes: ['Rosa', 'Black Stick', 'Lavender', 'Mogra', 'Sandal']
-      },
-      {
-        id: 'SD-JHL-BLU',
-        name: 'Turquoise Velvet Royal Swing (Jhula)',
-        category: 'Jhula',
-        price: 1899,
-        originalPrice: 2499,
-        sku: 'SD-JHL-001',
-        image: '133723.png',
-        sizes: ['Front & Back View Set']
-      },
-      {
-        id: 'SD-MUK-PEA',
-        name: 'Peacock Feather Kundan Mukut Set',
-        category: 'Mukut',
-        price: 399,
-        originalPrice: 599,
-        sku: 'SD-MUK-PEA-01',
-        image: '137924.png',
-        sizes: ['Size 2 (3.5 cm)', 'Size 3 (4.5 cm)', 'Size 4 (5.5 cm)', 'Size 6 (6.5 cm)']
-      },
-      {
-        id: 'SD-POS-MAG',
-        name: 'Magenta Velvet Zardosi Mirror Poshak',
-        category: 'Poshak',
-        price: 899,
-        originalPrice: 1299,
-        sku: 'SD-POS-MAG-01',
-        image: '137711.png',
-        sizes: ['Size 3', 'Size 4', 'Size 5']
-      },
-      {
-        id: 'SD-POS-TUR',
-        name: 'Turquoise Blue Silk Leaf Poshak',
-        category: 'Poshak',
-        price: 849,
-        originalPrice: 1199,
-        sku: 'SD-POS-TUR-01',
-        image: '137714.png',
-        sizes: ['Size 2', 'Size 3', 'Size 4']
-      },
-      {
-        id: 'SD-POS-YEL',
-        name: 'Pure Golden Yellow Silk Mirror Poshak',
-        category: 'Poshak',
-        price: 999,
-        originalPrice: 1399,
-        sku: 'SD-POS-YEL-01',
-        image: '137706.png',
-        sizes: ['Size 3', 'Size 4', 'Size 5']
-      },
-      {
-        id: 'SD-JHL-STD',
-        name: 'Carved Floral Velvet Jhula Platform',
-        category: 'Jhula',
-        price: 1799,
-        originalPrice: 2299,
-        sku: 'SD-JHL-002',
-        image: '133722.png',
-        sizes: ['Standard Throne']
-      }
+      { id: 'SD-POS-GRN-MUK', name: 'Royal Emerald Green Poshak with Mukut', category: 'Poshak', price: 799, originalPrice: 1199, sku: 'SD-POS-GRN-01', image: '137876.png', sizes: ['Size 1', 'Size 2', 'Size 3', 'Size 4', 'Size 5'] },
+      { id: 'SD-POS-LAV-MUK', name: 'Royal Lavender Poshak with Mukut', category: 'Poshak', price: 799, originalPrice: 1199, sku: 'SD-POS-LAV-01', image: '137875.png', sizes: ['Size 1', 'Size 2', 'Size 3', 'Size 4', 'Size 5'] },
+      { id: 'SD-POS-COT', name: 'Soft Daily Cotton Poshak Set', category: 'Cotton Poshak', price: 499, originalPrice: 799, sku: 'SD-COT-001', image: '137921.png', sizes: ['Size 1 (0-1 No.)', 'Size 3 (2-3 No.)', 'Size 5 (4-5 No.)', 'Size 7 (6-7 No.)'] },
+      { id: 'SD-DHP-LIB', name: 'Liberty Premium Geela Dhup (5 Fragrances)', category: 'Dhup', price: 150, originalPrice: 200, sku: 'SD-DHP-001', image: '138001.png', sizes: ['Rosa', 'Black Stick', 'Lavender', 'Mogra', 'Sandal'] },
+      { id: 'SD-JHL-BLU', name: 'Turquoise Velvet Royal Swing (Jhula)', category: 'Jhula', price: 1899, originalPrice: 2499, sku: 'SD-JHL-001', image: '133723.png', sizes: ['Front & Back View Set'] },
+      { id: 'SD-MUK-PEA', name: 'Peacock Feather Kundan Mukut Set', category: 'Mukut', price: 399, originalPrice: 599, sku: 'SD-MUK-PEA-01', image: '137924.png', sizes: ['Size 2 (3.5 cm)', 'Size 3 (4.5 cm)', 'Size 4 (5.5 cm)', 'Size 6 (6.5 cm)'] },
+      { id: 'SD-POS-MAG', name: 'Magenta Velvet Zardosi Mirror Poshak', category: 'Poshak', price: 899, originalPrice: 1299, sku: 'SD-POS-MAG-01', image: '137711.png', sizes: ['Size 3', 'Size 4', 'Size 5'] },
+      { id: 'SD-POS-TUR', name: 'Turquoise Blue Silk Leaf Poshak', category: 'Poshak', price: 849, originalPrice: 1199, sku: 'SD-POS-TUR-01', image: '137714.png', sizes: ['Size 2', 'Size 3', 'Size 4'] },
+      { id: 'SD-POS-YEL', name: 'Pure Golden Yellow Silk Mirror Poshak', category: 'Poshak', price: 999, originalPrice: 1399, sku: 'SD-POS-YEL-01', image: '137706.png', sizes: ['Size 3', 'Size 4', 'Size 5'] },
+      { id: 'SD-JHL-STD', name: 'Carved Floral Velvet Jhula Platform', category: 'Jhula', price: 1799, originalPrice: 2299, sku: 'SD-JHL-002', image: '133722.png', sizes: ['Standard Throne'] }
     ];
 
     function renderProducts(items) {
@@ -805,6 +825,70 @@
 
     function toggleCart() {
       document.getElementById('cartDrawer').classList.toggle('open');
+    }
+
+    // Policy Drawers & Content
+    const POLICIES = {
+      about: `
+        <h2>About ShriVatsaDarbar</h2>
+        <p>Welcome to <strong>ShriVatsaDarbar</strong>, your trusted boutique destination for exquisite Shringar and devotional essentials.</p>
+        <p>At ShriVatsaDarbar, we believe that adoring your deity is not merely a daily routine, but a profound expression of pure love, reverence, and Nitya Seva. Inspired by ancient Indian temple architecture, royal heritage, and traditional craftsmanship, we design handcrafted attire and accessories that bring sacred elegance to your home altar.</p>
+        <h3>Our Vision</h3>
+        <p>To preserve and present traditional Indian devotional artistry through premium-quality Poshak, handcrafted Mukuts, fine stone jewellery, and holy Puja essentials, crafted thoughtfully for Laddu Gopal Ji, Mata Rani, Bajrangbali, and all beloved deities.</p>
+      `,
+      faq: `
+        <h2>Frequently Asked Questions</h2>
+        <h3>Q1: How do I order products?</h3>
+        <p>Browse our catalog, select your product, and click <strong>"Order on WhatsApp"</strong>. The website automatically prepares a WhatsApp order message for our team to confirm availability and share payment instructions.</p>
+        <h3>Q2: What are the shipping charges?</h3>
+        <p>We offer <strong>FREE Pan-India Delivery</strong> on orders of ₹999 or more. For orders under ₹999, a flat shipping fee of ₹99 applies.</p>
+        <h3>Q3: What if I receive a damaged product?</h3>
+        <p>In the rare event of transit damage or a wrong item, report it to us on WhatsApp within 48 hours along with an <strong>unedited unboxing video</strong> to claim a return/replacement.</p>
+      `,
+      shipping: `
+        <h2>Shipping Policy</h2>
+        <div class="policy-notice-box">
+          <p style="color:var(--gold-light); font-weight:700;">Shipping Offers:</p>
+          <p>• Orders ₹999 & Above: <strong>FREE Shipping (Pan-India)</strong></p>
+          <p>• Orders Below ₹999: Flat Shipping Fee of <strong>₹99</strong></p>
+        </div>
+        <h3>Dispatch & Delivery Timelines</h3>
+        <p>• Orders are packed and dispatched within 1 to 2 business days.</p>
+        <p>• Delivery across India takes 4 to 7 business days depending on your delivery pin code.</p>
+      `,
+      returns: `
+        <h2>Return & Refund Policy</h2>
+        <p>We offer a <strong>2-Day Return / Replacement Policy</strong> applicable only if you receive a damaged, defective, or incorrect product.</p>
+        <div class="policy-notice-box">
+          <p style="color:var(--gold-light); font-weight:700;">⚠️ MANDATORY UNBOXING VIDEO REQUIREMENT:</p>
+          <p>To claim a replacement or refund for damaged or wrong products, you <strong>MUST record an opening video from start to finish without any cuts or edits</strong>.</p>
+          <p>• The video must clearly show the courier parcel label before opening.</p>
+          <p>• Claims raised without a complete, continuous unboxing video cannot be processed.</p>
+        </div>
+        <h3>How to File a Claim</h3>
+        <p>Contact our team on WhatsApp (8826196544) within 2 days of delivery with your Order ID and the unedited unboxing video.</p>
+      `,
+      cancellation: `
+        <h2>Cancellation Policy</h2>
+        <p>• You can request an order cancellation within <strong>12 hours</strong> of placing the order, provided it has not been dispatched.</p>
+        <p>• Bespoke or custom-sized Poshak orders cannot be canceled once production has started.</p>
+        <p>• Contact WhatsApp support (8826196544) for immediate cancellation requests.</p>
+      `,
+      terms: `
+        <h2>Terms & Conditions</h2>
+        <p>1. <strong>Ordering:</strong> Orders placed via website/WhatsApp are subject to stock availability.</p>
+        <p>2. <strong>Product Representation:</strong> Handcrafted items may feature slight variations in embroidery and color due to screen lighting and hand workmanship.</p>
+        <p>3. <strong>Intellectual Property:</strong> All content, images, and brand logos on shrivatsadarbar.com belong exclusively to ShriVatsaDarbar.</p>
+      `
+    };
+
+    function openPolicy(key) {
+      document.getElementById('policyModalBody').innerHTML = POLICIES[key];
+      document.getElementById('policyModal').classList.add('active');
+    }
+
+    function closePolicy() {
+      document.getElementById('policyModal').classList.remove('active');
     }
 
     renderProducts(PRODUCTS);
